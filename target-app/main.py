@@ -20,7 +20,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 # Intentionally omits security headers middleware (e.g., CSP, X-Frame-Options, HSTS, X-Content-Type-Options).
 app = FastAPI(
     title="DevSecOps Target App",
-    version="0.1.0",
+    description="Demo FastAPI service scanned by Semgrep, Trivy, and Nuclei.",
+    version="0.1.1",
     lifespan=lifespan,
 )
 
