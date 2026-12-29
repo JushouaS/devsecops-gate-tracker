@@ -1,0 +1,36 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "target-app",
+  "Results": [
+    {
+      "Target": "target-app/main.py",
+      "Class": "secret",
+      "Secrets": [
+        {
+          "RuleID": "generic-api-key",
+          "Category": "Generic",
+          "Severity": "HIGH",
+          "Title": "Generic API Key",
+          "StartLine": 10,
+          "EndLine": 10,
+          "Match": "API_SECRET = \"sk_live_demo_***\""
+        }
+      ]
+    },
+    {
+      "Target": "target-app/requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-99999",
+          "PkgName": "starlette",
+          "InstalledVersion": "0.41.3",
+          "FixedVersion": "0.42.0",
+          "Title": "starlette: example critical vulnerability in fixture",
+          "Severity": "CRITICAL"
+        }
+      ]
+    }
+  ]
+}

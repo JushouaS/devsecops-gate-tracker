@@ -1,0 +1,31 @@
+{
+  "version": "1.99.0",
+  "results": [
+    {
+      "check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "path": "target-app/main.py",
+      "start": { "line": 35, "col": 13 },
+      "end": { "line": 35, "col": 78 },
+      "extra": {
+        "message": "Detected possible formatted SQL query. Use parameterized queries instead.",
+        "severity": "ERROR",
+        "metadata": {
+          "cwe": ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command"],
+          "references": ["https://owasp.org/www-community/attacks/SQL_Injection"]
+        }
+      }
+    },
+    {
+      "check_id": "python.lang.best-practice.debug-enabled",
+      "path": "target-app/main.py",
+      "start": { "line": 22, "col": 1 },
+      "end": { "line": 22, "col": 25 },
+      "extra": {
+        "message": "Avoid verbose debug configuration in production.",
+        "severity": "WARNING",
+        "metadata": {}
+      }
+    }
+  ],
+  "errors": []
+}

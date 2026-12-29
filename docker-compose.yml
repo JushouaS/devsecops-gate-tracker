@@ -1,0 +1,59 @@
+services:
+  target-app:
+    build:
+      context: ./target-app
+      dockerfile: Dockerfile
+    container_name: devsecops-target-app
+    ports:
+      - "${TARGET_APP_PORT:-8001}:8001"
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: devsecops-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gate_tracker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gate_tracker_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-gate_tracker}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gate_tracker} -d ${POSTGRES_DB:-gate_tracker}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  tracker-api:
+    build:
+      context: ./tracker-api
+      dockerfile: Dockerfile
+    container_name: devsecops-tracker-api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://gate_tracker:gate_tracker_dev@postgres:5432/gate_tracker}
+      TRACKER_API_KEY: ${TRACKER_API_KEY:-dev_local_tracker_api_key}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+    ports:
+      - "${TRACKER_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    container_name: devsecops-dashboard
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "${DASHBOARD_PORT:-5173}:5173"
+    depends_on:
+      - tracker-api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
